@@ -110,7 +110,7 @@ microservice-chart: &microservice-chart
     MASSIVE_VIEW_REGEN_QUEUE_TOPIC: "pagopa-p-weu-bizevents-queue-massive-biz-to-view-regen"
     MASSIVE_VIEW_REGEN_THREAD_POOL_SIZE: "100"
     BIZ_EVENT_VIEW_DL_RECOVERY_SCHEDULE: "0 */15 * * * *"
-    DL_RECOVERY_START_DATE: "2026-11-06" # TODO set the PROD release date of the dead letter recovery: blobs created before this date are not recovered
+    DL_RECOVERY_START_DATE: "2026-12-03" # TODO set the PROD release date of the dead letter recovery: blobs created before this date are not recovered
     DL_RECOVERY_MAX_ATTEMPTS: "3"
     DL_RECOVERY_MAX_BLOBS_PER_RUN: "50"
   envFieldRef: &envFieldRef
