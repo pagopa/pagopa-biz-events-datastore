@@ -121,7 +121,7 @@ class BizEventCosmosClientImplTest {
     }
 
     @Test
-    void saveBizEventViewUserAlreadyExistsHiddenSetsHidden() {
+    void saveBizEventViewUserAlreadyExistsHiddenDoesNotChangeVisibility() {
         when(cosmosClientMock.getDatabase(any())).thenReturn(mockDatabase);
         when(mockDatabase.getContainer("biz-events-view-user")).thenReturn(mockContainer);
         BizEventsViewUser viewUser = buildViewUser(true);
@@ -131,7 +131,7 @@ class BizEventCosmosClientImplTest {
         assertDoesNotThrow(() -> sut.saveBizEventViewUserPreservingVisibility(viewUser));
 
         Map<String, Object> patchedFields = capturePatchedFields(viewUser);
-        assertEquals(true, patchedFields.get("/hidden"));
+        assertEquals(Set.of("/transactionId", "/transactionDate", "/isPayer", "/isDebtor"), patchedFields.keySet());
     }
 
     @Test

@@ -99,9 +99,6 @@ public class BizEventCosmosClientImpl implements BizEventCosmosClient {
                     .set("/transactionDate", viewUser.getTransactionDate())
                     .set("/isPayer", viewUser.isPayer())
                     .set("/isDebtor", viewUser.isDebtor());
-            if (viewUser.isHidden()) {
-                patchOperations.set("/hidden", true);
-            }
             viewUserContainer.patchItem(viewUser.getId(), partitionKey, patchOperations, BizEventsViewUser.class);
         }
     }

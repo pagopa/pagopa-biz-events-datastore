@@ -24,7 +24,7 @@ public interface BizEventCosmosClient {
     /**
      * Save the biz-event user view preserving the visibility chosen by the user.
      * The view is created if it does not exist, otherwise all its fields are updated except for the hidden flag,
-     * that is set only when the given view is hidden (the final value is: existing hidden OR given hidden)
+     * that is never changed
      *
      * @param viewUser the biz-event user view to save
      */
