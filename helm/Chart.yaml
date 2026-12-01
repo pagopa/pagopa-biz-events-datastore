@@ -3,7 +3,7 @@ name: pagopa-biz-events-datastore
 description: Microservice to store biz events to CosmosDB
 type: application
 version: 0.153.0
-appVersion: 0.13.4-1-PIDM-2510-dead-letter-recovery
+appVersion: 0.13.5
 dependencies:
   - name: microservice-chart
     version: 8.0.2
